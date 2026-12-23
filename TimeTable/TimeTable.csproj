@@ -1,0 +1,3168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D4AC971B-3D02-4A0A-A104-5A3D42EF7D80}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TimeTable</RootNamespace>
+    <AssemblyName>TimeTable</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <RestoreProjectStyle>PackagesConfig</RestoreProjectStyle>
+    <LangVersion>latest</LangVersion>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>time table logo img.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include=".Designer.cs">
+      <DependentUpon>.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>.resx</DependentUpon>
+    </Compile>
+    <Compile Include="AboutBox1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AboutBox1.Designer.cs">
+      <DependentUpon>AboutBox1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Books.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Books.Designer.cs">
+      <DependentUpon>Books.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Business.Designer.cs">
+      <DependentUpon>Business.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BusinessPlanning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BusinessPlanning.Designer.cs">
+      <DependentUpon>BusinessPlanning.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BusinessTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BusinessTimeTable.Designer.cs">
+      <DependentUpon>BusinessTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Childrens.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Childrens.Designer.cs">
+      <DependentUpon>Childrens.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ChildrenTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ChildrenTimeTable.Designer.cs">
+      <DependentUpon>ChildrenTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ClassPageHelp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClassPageHelp.Designer.cs">
+      <DependentUpon>ClassPageHelp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Company.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Company.Designer.cs">
+      <DependentUpon>Company.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CustomersInShop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CustomersInShop.Designer.cs">
+      <DependentUpon>CustomersInShop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="dataGridViewRow.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form3.Designer.cs">
+      <DependentUpon>Form3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ForMe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ForMe.Designer.cs">
+      <DependentUpon>ForMe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FuturePlanning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FuturePlanning.Designer.cs">
+      <DependentUpon>FuturePlanning.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpChildrensPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpChildrensPage.Designer.cs">
+      <DependentUpon>HelpChildrensPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpEduPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpEduPage.Designer.cs">
+      <DependentUpon>HelpEduPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpMyThisPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpMyThisPage.Designer.cs">
+      <DependentUpon>HelpMyThisPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpOfTheApp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpOfTheApp.Designer.cs">
+      <DependentUpon>HelpOfTheApp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpPageOfShopTiming.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpPageOfShopTiming.Designer.cs">
+      <DependentUpon>HelpPageOfShopTiming.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpPrayerPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpPrayerPage.Designer.cs">
+      <DependentUpon>HelpPrayerPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpRelativesPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpRelativesPage.Designer.cs">
+      <DependentUpon>HelpRelativesPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpRelativesPages.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpRelativesPages.Designer.cs">
+      <DependentUpon>HelpRelativesPages.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpTravelNotes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HelpTravelNotes.Designer.cs">
+      <DependentUpon>HelpTravelNotes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IconForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="IconForm.Designer.cs">
+      <DependentUpon>IconForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LifeOfChildren.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LifeOfChildren.Designer.cs">
+      <DependentUpon>LifeOfChildren.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Map.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Map.Designer.cs">
+      <DependentUpon>Map.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.Context.cs" />
+    <Compile Include="Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MoreStudents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MoreStudents.Designer.cs">
+      <DependentUpon>MoreStudents.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MoreTeachers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MoreTeachers.Designer.cs">
+      <DependentUpon>MoreTeachers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyClass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyClass.Designer.cs">
+      <DependentUpon>MyClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyEducation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyEducation.Designer.cs">
+      <DependentUpon>MyEducation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyPlannings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyPlannings.Designer.cs">
+      <DependentUpon>MyPlannings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyTable.Designer.cs">
+      <DependentUpon>MyTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyTableDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MyTableDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="MyTargets.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyTargets.Designer.cs">
+      <DependentUpon>MyTargets.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyTimeTable.Designer.cs">
+      <DependentUpon>MyTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyTimeTablesData.cs">
+      <DependentUpon>MyTimeTablesData.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="MyTimeTablesData.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MyTimeTablesData.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Own.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Own.Designer.cs">
+      <DependentUpon>Own.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PatnersOfMyShop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PatnersOfMyShop.Designer.cs">
+      <DependentUpon>PatnersOfMyShop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Planning For LIfe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Planning For LIfe.Designer.cs">
+      <DependentUpon>Planning For LIfe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Planning.Designer.cs">
+      <DependentUpon>Planning.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlanningForLife.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PlanningForLife.Designer.cs">
+      <DependentUpon>PlanningForLife.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlanningForPrays .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PlanningForPrays .Designer.cs">
+      <DependentUpon>PlanningForPrays .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pray.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pray.Designer.cs">
+      <DependentUpon>Pray.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrayTimeTables.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrayTimeTables.Designer.cs">
+      <DependentUpon>PrayTimeTables.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Principle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Principle.Designer.cs">
+      <DependentUpon>Principle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalUsings.cs" />
+    <Compile Include="PrintChildren%27sTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintChildren%27sTable.Designer.cs">
+      <DependentUpon>PrintChildren%27sTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintCustomerTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintCustomerTable.Designer.cs">
+      <DependentUpon>PrintCustomerTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintOwnerTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintOwnerTable.Designer.cs">
+      <DependentUpon>PrintOwnerTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintPartnerTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintPartnerTable.Designer.cs">
+      <DependentUpon>PrintPartnerTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintPrayerTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintPrayerTable.Designer.cs">
+      <DependentUpon>PrintPrayerTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintRelativesTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintRelativesTable.Designer.cs">
+      <DependentUpon>PrintRelativesTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintTarget.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintTarget.Designer.cs">
+      <DependentUpon>PrintTarget.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintTravelNotes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintTravelNotes.Designer.cs">
+      <DependentUpon>PrintTravelNotes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PrintTravelTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PrintTravelTable.Designer.cs">
+      <DependentUpon>PrintTravelTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Relatives.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Relatives.Designer.cs">
+      <DependentUpon>Relatives.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RelativesTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RelativesTimeTable.Designer.cs">
+      <DependentUpon>RelativesTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Shop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Shop.Designer.cs">
+      <DependentUpon>Shop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ShopTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ShopTimeTable.Designer.cs">
+      <DependentUpon>ShopTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="Stu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Stu.Designer.cs">
+      <DependentUpon>Stu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StudentTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StudentTimeTable.Designer.cs">
+      <DependentUpon>StudentTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubjectsNBooks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubjectsNBooks.Designer.cs">
+      <DependentUpon>SubjectsNBooks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableForMe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TableForMe.Designer.cs">
+      <DependentUpon>TableForMe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet100.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet100.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet101.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet101.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet1011.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet1011.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet102.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet102.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet103.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet103.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet104.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet104.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet105.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet105.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet106.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet106.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet107.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet107.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet108.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet108.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet109.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet109.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet11.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet11.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet110.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet110.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet111.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet111.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet112.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet112.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet113.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet113.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet114.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet114.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet115.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet115.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet116.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet116.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet117.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet117.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet118.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet118.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet119.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet119.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet12.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet12.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet120.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet120.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet121.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet121.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet122.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet122.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet123.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet123.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet124.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet124.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet125.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet125.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet126.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet126.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet127.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet127.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet128.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet128.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet129.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet129.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet13.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet13.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet130.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet130.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet131.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet131.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet132.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet132.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet133.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet133.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet134.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet134.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet135.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet135.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet136.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet136.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet137.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet137.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet138.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet138.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet139.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet139.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet14.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet14.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet140.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet140.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet141.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet141.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet15.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet15.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet16.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet16.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet171.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet171.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet18.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet18.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet19.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet19.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet2.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet201.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet201.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet211.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet211.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet22.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet22.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet23.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet23.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet24.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet24.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet25.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet25.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet26.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet26.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet27.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet27.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet28.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet28.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet29.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet29.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet3.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet3.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet30.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet30.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet31.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet31.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet32.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet32.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet33.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet33.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet34.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet34.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet35.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet35.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet36.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet36.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet37.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet37.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet382.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet382.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet391.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet391.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet40.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet40.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet41.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet41.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet412.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet412.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet42.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet42.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet43.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet43.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet44.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet44.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet451.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet451.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet46.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet46.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet47.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet47.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet48.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet48.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet49.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet49.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet5.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet5.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet50.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet50.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet51.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet51.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet52.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet52.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet53.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet53.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet54.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet54.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet55.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet55.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet56.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet56.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet57.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet57.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet58.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet58.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet59.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet59.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet60.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet60.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet61.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet61.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet611.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet611.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet62.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet62.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet63.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet63.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet64.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet64.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet65.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet65.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet661.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet661.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet67.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet67.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet68.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet68.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet69.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet69.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet70.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet70.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet71.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet71.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet711.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet711.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet72.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet72.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet73.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet73.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet74.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet74.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet75.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet75.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet76.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet76.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet77.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet77.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet78.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet78.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet79.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet79.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet80.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet80.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet81.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet81.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet811.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet811.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet82.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet82.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet83.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet83.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet84.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet84.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet85.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet85.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet86.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet86.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet87.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet87.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet88.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet88.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet89.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet89.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet90.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet90.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet912.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet912.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet92.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet92.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet921.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet921.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet93.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet93.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet94.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet94.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet95.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet95.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet96.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet96.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet97.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet97.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet98.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet98.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableAppDataSet99.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeTableAppDataSet99.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTableInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TimeTableInfo.Designer.cs">
+      <DependentUpon>TimeTableInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TimeTablesClass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TimeTablesClass.Designer.cs">
+      <DependentUpon>TimeTablesClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Travel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Travel.Designer.cs">
+      <DependentUpon>Travel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TravelHelp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TravelHelp.Designer.cs">
+      <DependentUpon>TravelHelp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TravelNotes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TravelNotes.Designer.cs">
+      <DependentUpon>TravelNotes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TravelPlanning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TravelPlanning.Designer.cs">
+      <DependentUpon>TravelPlanning.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TravelTimeTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TravelTimeTable.Designer.cs">
+      <DependentUpon>TravelTimeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewOwnerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewOwnerForm.Designer.cs">
+      <DependentUpon>ViewOwnerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewPrayerTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewPrayerTable.Designer.cs">
+      <DependentUpon>ViewPrayerTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewRelativesTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewRelativesTable.Designer.cs">
+      <DependentUpon>ViewRelativesTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewTargets.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewTargets.Designer.cs">
+      <DependentUpon>ViewTargets.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewTravelNotes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewTravelNotes.Designer.cs">
+      <DependentUpon>ViewTravelNotes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewTravelTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewTravelTable.Designer.cs">
+      <DependentUpon>ViewTravelTable.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include=".resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>2.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AboutBox1.resx">
+      <DependentUpon>AboutBox1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BasicInfoTblRPT.rdlc" />
+    <EmbeddedResource Include="Books.resx">
+      <DependentUpon>Books.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Business.resx">
+      <DependentUpon>Business.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BusinessPlanning.resx">
+      <DependentUpon>BusinessPlanning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BusinessScheduleRPT.rdlc" />
+    <EmbeddedResource Include="BusinessTimeTable.resx">
+      <DependentUpon>BusinessTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Childrens Table Report.rdlc" />
+    <EmbeddedResource Include="Childrens.resx">
+      <DependentUpon>Childrens.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChildrenTimeTable.resx">
+      <DependentUpon>ChildrenTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ClassInfoTableRPT.rdlc" />
+    <EmbeddedResource Include="ClassPageHelp.resx">
+      <DependentUpon>ClassPageHelp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Company.resx">
+      <DependentUpon>Company.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CustomersInShop.resx">
+      <DependentUpon>CustomersInShop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CustomersTableRPT.rdlc" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form2.resx">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form3.resx">
+      <DependentUpon>Form3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ForMe.resx">
+      <DependentUpon>ForMe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FuturePlanning.resx">
+      <DependentUpon>FuturePlanning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpChildrensPage.resx">
+      <DependentUpon>HelpChildrensPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpEduPage.resx">
+      <DependentUpon>HelpEduPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpMyThisPage.resx">
+      <DependentUpon>HelpMyThisPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpOfTheApp.resx">
+      <DependentUpon>HelpOfTheApp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpPageOfShopTiming.resx">
+      <DependentUpon>HelpPageOfShopTiming.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpPrayerPage.resx">
+      <DependentUpon>HelpPrayerPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpRelativesPage.resx">
+      <DependentUpon>HelpRelativesPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpRelativesPages.resx">
+      <DependentUpon>HelpRelativesPages.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HelpTravelNotes.resx">
+      <DependentUpon>HelpTravelNotes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="IconForm.resx">
+      <DependentUpon>IconForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InstitutionSummaryReport.rdlc" />
+    <EmbeddedResource Include="LifeOfChildren.resx">
+      <DependentUpon>LifeOfChildren.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Map.resx">
+      <DependentUpon>Map.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MoreStudents.resx">
+      <DependentUpon>MoreStudents.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MoreTeachers.resx">
+      <DependentUpon>MoreTeachers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyClass.resx">
+      <DependentUpon>MyClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyClassScheduleRPT.rdlc" />
+    <EmbeddedResource Include="MyEducation.resx">
+      <DependentUpon>MyEducation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyPlannings.resx">
+      <DependentUpon>MyPlannings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyTable.resx">
+      <DependentUpon>MyTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyTargets.resx">
+      <DependentUpon>MyTargets.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyTargetsRPT.rdlc" />
+    <EmbeddedResource Include="MyTimeTable.resx">
+      <DependentUpon>MyTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyTimeTableReports\MyTargetsReport.rdlc" />
+    <EmbeddedResource Include="MyTimeTableReports\MyTimeTableReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NoticeReport.rdlc" />
+    <EmbeddedResource Include="Own.resx">
+      <DependentUpon>Own.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OwnerInfoRPT.rdlc" />
+    <EmbeddedResource Include="PartnerTableRPT.rdlc" />
+    <EmbeddedResource Include="PatnersOfMyShop.resx">
+      <DependentUpon>PatnersOfMyShop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Planning For LIfe.resx">
+      <DependentUpon>Planning For LIfe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Planning.resx">
+      <DependentUpon>Planning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PlanningForLife.resx">
+      <DependentUpon>PlanningForLife.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PlanningForPrays .resx">
+      <DependentUpon>PlanningForPrays .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pray.resx">
+      <DependentUpon>Pray.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrayerRPT.rdlc" />
+    <EmbeddedResource Include="PrayTimeTables.resx">
+      <DependentUpon>PrayTimeTables.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Principle.resx">
+      <DependentUpon>Principle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrincipleTableRPT.rdlc" />
+    <EmbeddedResource Include="PrintChildren%27sTable.resx">
+      <DependentUpon>PrintChildren%27sTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintCustomerTable.resx">
+      <DependentUpon>PrintCustomerTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintOwnerTable.resx">
+      <DependentUpon>PrintOwnerTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintPartnerTable.resx">
+      <DependentUpon>PrintPartnerTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintPrayerTable.resx">
+      <DependentUpon>PrintPrayerTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintTarget.resx">
+      <DependentUpon>PrintTarget.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintTravelNotes.resx">
+      <DependentUpon>PrintTravelNotes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintTravelTable.resx">
+      <DependentUpon>PrintTravelTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Relatives.resx">
+      <DependentUpon>Relatives.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RelativesTimeTable.resx">
+      <DependentUpon>RelativesTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Shop.resx">
+      <DependentUpon>Shop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ShopTableRPT.rdlc" />
+    <EmbeddedResource Include="ShopTimeTable.resx">
+      <DependentUpon>ShopTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Stu.resx">
+      <DependentUpon>Stu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StudentTimeTable.resx">
+      <DependentUpon>StudentTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StudentTimeTableRPT.rdlc" />
+    <EmbeddedResource Include="SubjectsNBooks.resx">
+      <DependentUpon>SubjectsNBooks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TableForMe.resx">
+      <DependentUpon>TableForMe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TeacherInfoTblRPT.rdlc" />
+    <EmbeddedResource Include="TimeTableInfo.resx">
+      <DependentUpon>TimeTableInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TimeTableReport.rdlc" />
+    <EmbeddedResource Include="TimeTablesClass.resx">
+      <DependentUpon>TimeTablesClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Travel.resx">
+      <DependentUpon>Travel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TravelHelp.resx">
+      <DependentUpon>TravelHelp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TravelNotes.resx">
+      <DependentUpon>TravelNotes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TravelNotesRPT.rdlc" />
+    <EmbeddedResource Include="TravelPlanning.resx">
+      <DependentUpon>TravelPlanning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TravelRPT.rdlc" />
+    <EmbeddedResource Include="TravelTimeTable.resx">
+      <DependentUpon>TravelTimeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewOwnerForm.resx">
+      <DependentUpon>ViewOwnerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewPrayerTable.resx">
+      <DependentUpon>ViewPrayerTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewRelativesTable.resx">
+      <DependentUpon>ViewRelativesTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewTargets.resx">
+      <DependentUpon>ViewTargets.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewTravelNotes.resx">
+      <DependentUpon>ViewTravelNotes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewTravelTable.resx">
+      <DependentUpon>ViewTravelTable.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </None>
+    <None Include="Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </None>
+    <None Include="MyTableDataSet.xsc">
+      <DependentUpon>MyTableDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="MyTableDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MyTableDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="MyTableDataSet.xss">
+      <DependentUpon>MyTableDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="MyTimeTablesData.xsc">
+      <DependentUpon>MyTimeTablesData.xsd</DependentUpon>
+    </None>
+    <None Include="MyTimeTablesData.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MyTimeTablesData.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="MyTimeTablesData.xss">
+      <DependentUpon>MyTimeTablesData.xsd</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="TimeTableAppDataSet.xsc">
+      <DependentUpon>TimeTableAppDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet.xss">
+      <DependentUpon>TimeTableAppDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet1.xsc">
+      <DependentUpon>TimeTableAppDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet1.xss">
+      <DependentUpon>TimeTableAppDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet100.xsc">
+      <DependentUpon>TimeTableAppDataSet100.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet100.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet100.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet100.xss">
+      <DependentUpon>TimeTableAppDataSet100.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet101.xsc">
+      <DependentUpon>TimeTableAppDataSet101.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet101.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet101.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet101.xss">
+      <DependentUpon>TimeTableAppDataSet101.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet1011.xsc">
+      <DependentUpon>TimeTableAppDataSet1011.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet1011.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet1011.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet1011.xss">
+      <DependentUpon>TimeTableAppDataSet1011.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet102.xsc">
+      <DependentUpon>TimeTableAppDataSet102.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet102.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet102.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet102.xss">
+      <DependentUpon>TimeTableAppDataSet102.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet103.xsc">
+      <DependentUpon>TimeTableAppDataSet103.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet103.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet103.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet103.xss">
+      <DependentUpon>TimeTableAppDataSet103.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet104.xsc">
+      <DependentUpon>TimeTableAppDataSet104.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet104.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet104.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet104.xss">
+      <DependentUpon>TimeTableAppDataSet104.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet105.xsc">
+      <DependentUpon>TimeTableAppDataSet105.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet105.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet105.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet105.xss">
+      <DependentUpon>TimeTableAppDataSet105.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet106.xsc">
+      <DependentUpon>TimeTableAppDataSet106.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet106.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet106.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet106.xss">
+      <DependentUpon>TimeTableAppDataSet106.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet107.xsc">
+      <DependentUpon>TimeTableAppDataSet107.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet107.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet107.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet107.xss">
+      <DependentUpon>TimeTableAppDataSet107.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet108.xsc">
+      <DependentUpon>TimeTableAppDataSet108.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet108.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet108.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet108.xss">
+      <DependentUpon>TimeTableAppDataSet108.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet109.xsc">
+      <DependentUpon>TimeTableAppDataSet109.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet109.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet109.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet109.xss">
+      <DependentUpon>TimeTableAppDataSet109.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet11.xsc">
+      <DependentUpon>TimeTableAppDataSet11.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet11.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet11.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet11.xss">
+      <DependentUpon>TimeTableAppDataSet11.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet110.xsc">
+      <DependentUpon>TimeTableAppDataSet110.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet110.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet110.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet110.xss">
+      <DependentUpon>TimeTableAppDataSet110.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet111.xsc">
+      <DependentUpon>TimeTableAppDataSet111.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet111.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet111.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet111.xss">
+      <DependentUpon>TimeTableAppDataSet111.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet112.xsc">
+      <DependentUpon>TimeTableAppDataSet112.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet112.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet112.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet112.xss">
+      <DependentUpon>TimeTableAppDataSet112.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet113.xsc">
+      <DependentUpon>TimeTableAppDataSet113.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet113.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet113.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet113.xss">
+      <DependentUpon>TimeTableAppDataSet113.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet114.xsc">
+      <DependentUpon>TimeTableAppDataSet114.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet114.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet114.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet114.xss">
+      <DependentUpon>TimeTableAppDataSet114.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet115.xsc">
+      <DependentUpon>TimeTableAppDataSet115.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet115.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet115.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet115.xss">
+      <DependentUpon>TimeTableAppDataSet115.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet116.xsc">
+      <DependentUpon>TimeTableAppDataSet116.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet116.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet116.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet116.xss">
+      <DependentUpon>TimeTableAppDataSet116.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet117.xsc">
+      <DependentUpon>TimeTableAppDataSet117.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet117.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet117.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet117.xss">
+      <DependentUpon>TimeTableAppDataSet117.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet118.xsc">
+      <DependentUpon>TimeTableAppDataSet118.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet118.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet118.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet118.xss">
+      <DependentUpon>TimeTableAppDataSet118.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet119.xsc">
+      <DependentUpon>TimeTableAppDataSet119.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet119.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet119.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet119.xss">
+      <DependentUpon>TimeTableAppDataSet119.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet12.xsc">
+      <DependentUpon>TimeTableAppDataSet12.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet12.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet12.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet12.xss">
+      <DependentUpon>TimeTableAppDataSet12.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet120.xsc">
+      <DependentUpon>TimeTableAppDataSet120.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet120.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet120.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet120.xss">
+      <DependentUpon>TimeTableAppDataSet120.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet121.xsc">
+      <DependentUpon>TimeTableAppDataSet121.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet121.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet121.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet121.xss">
+      <DependentUpon>TimeTableAppDataSet121.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet122.xsc">
+      <DependentUpon>TimeTableAppDataSet122.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet122.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet122.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet122.xss">
+      <DependentUpon>TimeTableAppDataSet122.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet123.xsc">
+      <DependentUpon>TimeTableAppDataSet123.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet123.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet123.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet123.xss">
+      <DependentUpon>TimeTableAppDataSet123.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet124.xsc">
+      <DependentUpon>TimeTableAppDataSet124.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet124.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet124.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet124.xss">
+      <DependentUpon>TimeTableAppDataSet124.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet125.xsc">
+      <DependentUpon>TimeTableAppDataSet125.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet125.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet125.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet125.xss">
+      <DependentUpon>TimeTableAppDataSet125.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet126.xsc">
+      <DependentUpon>TimeTableAppDataSet126.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet126.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet126.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet126.xss">
+      <DependentUpon>TimeTableAppDataSet126.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet127.xsc">
+      <DependentUpon>TimeTableAppDataSet127.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet127.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet127.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet127.xss">
+      <DependentUpon>TimeTableAppDataSet127.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet128.xsc">
+      <DependentUpon>TimeTableAppDataSet128.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet128.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet128.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet128.xss">
+      <DependentUpon>TimeTableAppDataSet128.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet129.xsc">
+      <DependentUpon>TimeTableAppDataSet129.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet129.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet129.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet129.xss">
+      <DependentUpon>TimeTableAppDataSet129.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet13.xsc">
+      <DependentUpon>TimeTableAppDataSet13.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet13.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet13.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet13.xss">
+      <DependentUpon>TimeTableAppDataSet13.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet130.xsc">
+      <DependentUpon>TimeTableAppDataSet130.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet130.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet130.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet130.xss">
+      <DependentUpon>TimeTableAppDataSet130.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet131.xsc">
+      <DependentUpon>TimeTableAppDataSet131.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet131.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet131.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet131.xss">
+      <DependentUpon>TimeTableAppDataSet131.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet132.xsc">
+      <DependentUpon>TimeTableAppDataSet132.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet132.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet132.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet132.xss">
+      <DependentUpon>TimeTableAppDataSet132.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet133.xsc">
+      <DependentUpon>TimeTableAppDataSet133.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet133.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet133.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet133.xss">
+      <DependentUpon>TimeTableAppDataSet133.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet134.xsc">
+      <DependentUpon>TimeTableAppDataSet134.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet134.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet134.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet134.xss">
+      <DependentUpon>TimeTableAppDataSet134.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet135.xsc">
+      <DependentUpon>TimeTableAppDataSet135.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet135.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet135.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet135.xss">
+      <DependentUpon>TimeTableAppDataSet135.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet136.xsc">
+      <DependentUpon>TimeTableAppDataSet136.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet136.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet136.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet136.xss">
+      <DependentUpon>TimeTableAppDataSet136.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet137.xsc">
+      <DependentUpon>TimeTableAppDataSet137.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet137.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet137.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet137.xss">
+      <DependentUpon>TimeTableAppDataSet137.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet138.xsc">
+      <DependentUpon>TimeTableAppDataSet138.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet138.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet138.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet138.xss">
+      <DependentUpon>TimeTableAppDataSet138.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet139.xsc">
+      <DependentUpon>TimeTableAppDataSet139.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet139.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet139.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet139.xss">
+      <DependentUpon>TimeTableAppDataSet139.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet14.xsc">
+      <DependentUpon>TimeTableAppDataSet14.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet14.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet14.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet14.xss">
+      <DependentUpon>TimeTableAppDataSet14.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet140.xsc">
+      <DependentUpon>TimeTableAppDataSet140.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet140.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet140.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet140.xss">
+      <DependentUpon>TimeTableAppDataSet140.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet141.xsc">
+      <DependentUpon>TimeTableAppDataSet141.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet141.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet141.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet141.xss">
+      <DependentUpon>TimeTableAppDataSet141.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet15.xsc">
+      <DependentUpon>TimeTableAppDataSet15.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet15.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet15.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet15.xss">
+      <DependentUpon>TimeTableAppDataSet15.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet16.xsc">
+      <DependentUpon>TimeTableAppDataSet16.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet16.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet16.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet16.xss">
+      <DependentUpon>TimeTableAppDataSet16.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet171.xsc">
+      <DependentUpon>TimeTableAppDataSet171.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet171.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet171.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet171.xss">
+      <DependentUpon>TimeTableAppDataSet171.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet18.xsc">
+      <DependentUpon>TimeTableAppDataSet18.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet18.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet18.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet18.xss">
+      <DependentUpon>TimeTableAppDataSet18.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet19.xsc">
+      <DependentUpon>TimeTableAppDataSet19.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet19.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet19.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet19.xss">
+      <DependentUpon>TimeTableAppDataSet19.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet2.xsc">
+      <DependentUpon>TimeTableAppDataSet2.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet2.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet2.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet2.xss">
+      <DependentUpon>TimeTableAppDataSet2.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet201.xsc">
+      <DependentUpon>TimeTableAppDataSet201.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet201.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet201.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet201.xss">
+      <DependentUpon>TimeTableAppDataSet201.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet211.xsc">
+      <DependentUpon>TimeTableAppDataSet211.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet211.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet211.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet211.xss">
+      <DependentUpon>TimeTableAppDataSet211.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet22.xsc">
+      <DependentUpon>TimeTableAppDataSet22.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet22.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet22.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet22.xss">
+      <DependentUpon>TimeTableAppDataSet22.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet23.xsc">
+      <DependentUpon>TimeTableAppDataSet23.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet23.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet23.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet23.xss">
+      <DependentUpon>TimeTableAppDataSet23.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet24.xsc">
+      <DependentUpon>TimeTableAppDataSet24.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet24.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet24.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet24.xss">
+      <DependentUpon>TimeTableAppDataSet24.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet25.xsc">
+      <DependentUpon>TimeTableAppDataSet25.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet25.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet25.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet25.xss">
+      <DependentUpon>TimeTableAppDataSet25.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet26.xsc">
+      <DependentUpon>TimeTableAppDataSet26.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet26.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet26.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet26.xss">
+      <DependentUpon>TimeTableAppDataSet26.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet27.xsc">
+      <DependentUpon>TimeTableAppDataSet27.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet27.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet27.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet27.xss">
+      <DependentUpon>TimeTableAppDataSet27.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet28.xsc">
+      <DependentUpon>TimeTableAppDataSet28.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet28.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet28.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet28.xss">
+      <DependentUpon>TimeTableAppDataSet28.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet29.xsc">
+      <DependentUpon>TimeTableAppDataSet29.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet29.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet29.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet29.xss">
+      <DependentUpon>TimeTableAppDataSet29.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet3.xsc">
+      <DependentUpon>TimeTableAppDataSet3.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet3.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet3.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet3.xss">
+      <DependentUpon>TimeTableAppDataSet3.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet30.xsc">
+      <DependentUpon>TimeTableAppDataSet30.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet30.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet30.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet30.xss">
+      <DependentUpon>TimeTableAppDataSet30.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet31.xsc">
+      <DependentUpon>TimeTableAppDataSet31.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet31.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet31.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet31.xss">
+      <DependentUpon>TimeTableAppDataSet31.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet32.xsc">
+      <DependentUpon>TimeTableAppDataSet32.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet32.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet32.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet32.xss">
+      <DependentUpon>TimeTableAppDataSet32.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet33.xsc">
+      <DependentUpon>TimeTableAppDataSet33.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet33.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet33.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet33.xss">
+      <DependentUpon>TimeTableAppDataSet33.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet34.xsc">
+      <DependentUpon>TimeTableAppDataSet34.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet34.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet34.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet34.xss">
+      <DependentUpon>TimeTableAppDataSet34.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet35.xsc">
+      <DependentUpon>TimeTableAppDataSet35.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet35.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet35.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet35.xss">
+      <DependentUpon>TimeTableAppDataSet35.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet36.xsc">
+      <DependentUpon>TimeTableAppDataSet36.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet36.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet36.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet36.xss">
+      <DependentUpon>TimeTableAppDataSet36.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet37.xsc">
+      <DependentUpon>TimeTableAppDataSet37.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet37.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet37.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet37.xss">
+      <DependentUpon>TimeTableAppDataSet37.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet382.xsc">
+      <DependentUpon>TimeTableAppDataSet382.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet382.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet382.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet382.xss">
+      <DependentUpon>TimeTableAppDataSet382.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet391.xsc">
+      <DependentUpon>TimeTableAppDataSet391.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet391.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet391.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet391.xss">
+      <DependentUpon>TimeTableAppDataSet391.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet40.xsc">
+      <DependentUpon>TimeTableAppDataSet40.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet40.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet40.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet40.xss">
+      <DependentUpon>TimeTableAppDataSet40.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet41.xsc">
+      <DependentUpon>TimeTableAppDataSet41.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet41.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet41.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet41.xss">
+      <DependentUpon>TimeTableAppDataSet41.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet412.xsc">
+      <DependentUpon>TimeTableAppDataSet412.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet412.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet412.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet412.xss">
+      <DependentUpon>TimeTableAppDataSet412.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet42.xsc">
+      <DependentUpon>TimeTableAppDataSet42.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet42.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet42.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet42.xss">
+      <DependentUpon>TimeTableAppDataSet42.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet43.xsc">
+      <DependentUpon>TimeTableAppDataSet43.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet43.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet43.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet43.xss">
+      <DependentUpon>TimeTableAppDataSet43.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet44.xsc">
+      <DependentUpon>TimeTableAppDataSet44.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet44.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet44.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet44.xss">
+      <DependentUpon>TimeTableAppDataSet44.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet451.xsc">
+      <DependentUpon>TimeTableAppDataSet451.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet451.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet451.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet451.xss">
+      <DependentUpon>TimeTableAppDataSet451.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet46.xsc">
+      <DependentUpon>TimeTableAppDataSet46.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet46.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet46.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet46.xss">
+      <DependentUpon>TimeTableAppDataSet46.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet47.xsc">
+      <DependentUpon>TimeTableAppDataSet47.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet47.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet47.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet47.xss">
+      <DependentUpon>TimeTableAppDataSet47.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet48.xsc">
+      <DependentUpon>TimeTableAppDataSet48.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet48.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet48.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet48.xss">
+      <DependentUpon>TimeTableAppDataSet48.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet49.xsc">
+      <DependentUpon>TimeTableAppDataSet49.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet49.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet49.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet49.xss">
+      <DependentUpon>TimeTableAppDataSet49.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet5.xsc">
+      <DependentUpon>TimeTableAppDataSet5.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet5.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet5.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet5.xss">
+      <DependentUpon>TimeTableAppDataSet5.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet50.xsc">
+      <DependentUpon>TimeTableAppDataSet50.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet50.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet50.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet50.xss">
+      <DependentUpon>TimeTableAppDataSet50.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet51.xsc">
+      <DependentUpon>TimeTableAppDataSet51.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet51.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet51.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet51.xss">
+      <DependentUpon>TimeTableAppDataSet51.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet52.xsc">
+      <DependentUpon>TimeTableAppDataSet52.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet52.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet52.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet52.xss">
+      <DependentUpon>TimeTableAppDataSet52.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet53.xsc">
+      <DependentUpon>TimeTableAppDataSet53.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet53.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet53.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet53.xss">
+      <DependentUpon>TimeTableAppDataSet53.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet54.xsc">
+      <DependentUpon>TimeTableAppDataSet54.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet54.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet54.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet54.xss">
+      <DependentUpon>TimeTableAppDataSet54.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet55.xsc">
+      <DependentUpon>TimeTableAppDataSet55.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet55.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet55.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet55.xss">
+      <DependentUpon>TimeTableAppDataSet55.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet56.xsc">
+      <DependentUpon>TimeTableAppDataSet56.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet56.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet56.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet56.xss">
+      <DependentUpon>TimeTableAppDataSet56.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet57.xsc">
+      <DependentUpon>TimeTableAppDataSet57.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet57.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet57.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet57.xss">
+      <DependentUpon>TimeTableAppDataSet57.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet58.xsc">
+      <DependentUpon>TimeTableAppDataSet58.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet58.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet58.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet58.xss">
+      <DependentUpon>TimeTableAppDataSet58.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet59.xsc">
+      <DependentUpon>TimeTableAppDataSet59.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet59.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet59.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet59.xss">
+      <DependentUpon>TimeTableAppDataSet59.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet60.xsc">
+      <DependentUpon>TimeTableAppDataSet60.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet60.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet60.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet60.xss">
+      <DependentUpon>TimeTableAppDataSet60.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet61.xsc">
+      <DependentUpon>TimeTableAppDataSet61.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet61.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet61.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet61.xss">
+      <DependentUpon>TimeTableAppDataSet61.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet611.xsc">
+      <DependentUpon>TimeTableAppDataSet611.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet611.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet611.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet611.xss">
+      <DependentUpon>TimeTableAppDataSet611.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet62.xsc">
+      <DependentUpon>TimeTableAppDataSet62.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet62.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet62.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet62.xss">
+      <DependentUpon>TimeTableAppDataSet62.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet63.xsc">
+      <DependentUpon>TimeTableAppDataSet63.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet63.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet63.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet63.xss">
+      <DependentUpon>TimeTableAppDataSet63.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet64.xsc">
+      <DependentUpon>TimeTableAppDataSet64.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet64.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet64.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet64.xss">
+      <DependentUpon>TimeTableAppDataSet64.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet65.xsc">
+      <DependentUpon>TimeTableAppDataSet65.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet65.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet65.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet65.xss">
+      <DependentUpon>TimeTableAppDataSet65.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet661.xsc">
+      <DependentUpon>TimeTableAppDataSet661.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet661.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet661.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet661.xss">
+      <DependentUpon>TimeTableAppDataSet661.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet67.xsc">
+      <DependentUpon>TimeTableAppDataSet67.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet67.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet67.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet67.xss">
+      <DependentUpon>TimeTableAppDataSet67.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet68.xsc">
+      <DependentUpon>TimeTableAppDataSet68.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet68.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet68.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet68.xss">
+      <DependentUpon>TimeTableAppDataSet68.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet69.xsc">
+      <DependentUpon>TimeTableAppDataSet69.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet69.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet69.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet69.xss">
+      <DependentUpon>TimeTableAppDataSet69.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet70.xsc">
+      <DependentUpon>TimeTableAppDataSet70.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet70.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet70.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet70.xss">
+      <DependentUpon>TimeTableAppDataSet70.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet71.xsc">
+      <DependentUpon>TimeTableAppDataSet71.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet71.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet71.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet71.xss">
+      <DependentUpon>TimeTableAppDataSet71.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet711.xsc">
+      <DependentUpon>TimeTableAppDataSet711.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet711.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet711.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet711.xss">
+      <DependentUpon>TimeTableAppDataSet711.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet72.xsc">
+      <DependentUpon>TimeTableAppDataSet72.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet72.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet72.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet72.xss">
+      <DependentUpon>TimeTableAppDataSet72.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet73.xsc">
+      <DependentUpon>TimeTableAppDataSet73.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet73.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet73.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet73.xss">
+      <DependentUpon>TimeTableAppDataSet73.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet74.xsc">
+      <DependentUpon>TimeTableAppDataSet74.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet74.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet74.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet74.xss">
+      <DependentUpon>TimeTableAppDataSet74.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet75.xsc">
+      <DependentUpon>TimeTableAppDataSet75.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet75.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet75.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet75.xss">
+      <DependentUpon>TimeTableAppDataSet75.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet76.xsc">
+      <DependentUpon>TimeTableAppDataSet76.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet76.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet76.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet76.xss">
+      <DependentUpon>TimeTableAppDataSet76.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet77.xsc">
+      <DependentUpon>TimeTableAppDataSet77.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet77.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet77.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet77.xss">
+      <DependentUpon>TimeTableAppDataSet77.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet78.xsc">
+      <DependentUpon>TimeTableAppDataSet78.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet78.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet78.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet78.xss">
+      <DependentUpon>TimeTableAppDataSet78.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet79.xsc">
+      <DependentUpon>TimeTableAppDataSet79.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet79.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet79.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet79.xss">
+      <DependentUpon>TimeTableAppDataSet79.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet80.xsc">
+      <DependentUpon>TimeTableAppDataSet80.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet80.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet80.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet80.xss">
+      <DependentUpon>TimeTableAppDataSet80.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet81.xsc">
+      <DependentUpon>TimeTableAppDataSet81.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet81.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet81.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet81.xss">
+      <DependentUpon>TimeTableAppDataSet81.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet811.xsc">
+      <DependentUpon>TimeTableAppDataSet811.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet811.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet811.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet811.xss">
+      <DependentUpon>TimeTableAppDataSet811.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet82.xsc">
+      <DependentUpon>TimeTableAppDataSet82.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet82.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet82.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet82.xss">
+      <DependentUpon>TimeTableAppDataSet82.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet83.xsc">
+      <DependentUpon>TimeTableAppDataSet83.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet83.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet83.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet83.xss">
+      <DependentUpon>TimeTableAppDataSet83.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet84.xsc">
+      <DependentUpon>TimeTableAppDataSet84.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet84.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet84.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet84.xss">
+      <DependentUpon>TimeTableAppDataSet84.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet85.xsc">
+      <DependentUpon>TimeTableAppDataSet85.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet85.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet85.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet85.xss">
+      <DependentUpon>TimeTableAppDataSet85.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet86.xsc">
+      <DependentUpon>TimeTableAppDataSet86.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet86.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet86.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet86.xss">
+      <DependentUpon>TimeTableAppDataSet86.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet87.xsc">
+      <DependentUpon>TimeTableAppDataSet87.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet87.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet87.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet87.xss">
+      <DependentUpon>TimeTableAppDataSet87.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet88.xsc">
+      <DependentUpon>TimeTableAppDataSet88.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet88.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet88.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet88.xss">
+      <DependentUpon>TimeTableAppDataSet88.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet89.xsc">
+      <DependentUpon>TimeTableAppDataSet89.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet89.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet89.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet89.xss">
+      <DependentUpon>TimeTableAppDataSet89.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet90.xsc">
+      <DependentUpon>TimeTableAppDataSet90.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet90.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet90.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet90.xss">
+      <DependentUpon>TimeTableAppDataSet90.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet912.xsc">
+      <DependentUpon>TimeTableAppDataSet912.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet912.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet912.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet912.xss">
+      <DependentUpon>TimeTableAppDataSet912.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet92.xsc">
+      <DependentUpon>TimeTableAppDataSet92.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet92.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet92.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet92.xss">
+      <DependentUpon>TimeTableAppDataSet92.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet921.xsc">
+      <DependentUpon>TimeTableAppDataSet921.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet921.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet921.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet921.xss">
+      <DependentUpon>TimeTableAppDataSet921.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet93.xsc">
+      <DependentUpon>TimeTableAppDataSet93.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet93.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet93.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet93.xss">
+      <DependentUpon>TimeTableAppDataSet93.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet94.xsc">
+      <DependentUpon>TimeTableAppDataSet94.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet94.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet94.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet94.xss">
+      <DependentUpon>TimeTableAppDataSet94.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet95.xsc">
+      <DependentUpon>TimeTableAppDataSet95.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet95.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet95.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet95.xss">
+      <DependentUpon>TimeTableAppDataSet95.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet96.xsc">
+      <DependentUpon>TimeTableAppDataSet96.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet96.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet96.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet96.xss">
+      <DependentUpon>TimeTableAppDataSet96.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet97.xsc">
+      <DependentUpon>TimeTableAppDataSet97.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet97.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet97.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet97.xss">
+      <DependentUpon>TimeTableAppDataSet97.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet98.xsc">
+      <DependentUpon>TimeTableAppDataSet98.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet98.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet98.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet98.xss">
+      <DependentUpon>TimeTableAppDataSet98.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet99.xsc">
+      <DependentUpon>TimeTableAppDataSet99.xsd</DependentUpon>
+    </None>
+    <None Include="TimeTableAppDataSet99.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TimeTableAppDataSet99.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TimeTableAppDataSet99.xss">
+      <DependentUpon>TimeTableAppDataSet99.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="time table logo img.ico" />
+    <None Include="Resources\image_JkHEIw.png.ico" />
+    <None Include="Resources\app logo.ico" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="MyTimeTableData\" />
+    <Folder Include="TravelTimeTableData\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
+</Project>

@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Tablix Name="Tablix1">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>0.7119in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>0.82024in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.38691in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.34524in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.02857in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.20357in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.82858in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox4">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Time</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox4</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Pink</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox6">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Prayer Time</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox6</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Khaki</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox8">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Time To Go For Prayer</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox8</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>LightGreen</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox16">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Name Of The Prayer</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox16</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>LightBlue</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox14">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Day</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox14</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>LightGrey</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox12">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Month</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox12</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Pink</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox10">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Notes</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox10</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Yellow</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Time">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Time.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Time</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Pink</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="PrayerTime">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!PrayerTime.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>PrayerTime</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="TimeToGoForPrayer">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!TimeToGoForPrayer.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>TimeToGoForPrayer</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="NameOfThePrayer">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!NameOfThePrayer.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>NameOfThePrayer</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="NameOfTheDay">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!NameOfTheDay.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>NameOfTheDay</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="NameOfTheMonth">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!NameOfTheMonth.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>NameOfTheMonth</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Notes">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Notes.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Notes</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="Details" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>DataSet1</DataSetName>
+        <Top>0.375in</Top>
+        <Left>0.125in</Left>
+        <Height>0.5in</Height>
+        <Width>8.325in</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+    </ReportItems>
+    <Height>3.11667in</Height>
+    <Style />
+  </Body>
+  <Width>8.47166in</Width>
+  <Page>
+    <PageHeader>
+      <Height>1in</Height>
+      <PrintOnFirstPage>true</PrintOnFirstPage>
+      <PrintOnLastPage>true</PrintOnLastPage>
+      <ReportItems>
+        <Textbox Name="Textbox1">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>Prayer Time Table</Value>
+                  <Style>
+                    <FontSize>30pt</FontSize>
+                    <TextDecoration>Underline</TextDecoration>
+                    <Color>LimeGreen</Color>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox1</rd:DefaultName>
+          <Top>0.26667in</Top>
+          <Left>1.93333in</Left>
+          <Height>0.60833in</Height>
+          <Width>3.625in</Width>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="ExecutionTime">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=Globals!ExecutionTime</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>ExecutionTime</rd:DefaultName>
+          <Top>0.25in</Top>
+          <Left>5.61667in</Left>
+          <Height>0.25in</Height>
+          <Width>2.83333in</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+      </ReportItems>
+      <Style>
+        <Border>
+          <Style>None</Style>
+        </Border>
+      </Style>
+    </PageHeader>
+    <PageFooter>
+      <Height>1in</Height>
+      <PrintOnFirstPage>true</PrintOnFirstPage>
+      <PrintOnLastPage>true</PrintOnLastPage>
+      <ReportItems>
+        <Textbox Name="PageNumber">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=Globals!PageNumber</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>PageNumber</rd:DefaultName>
+          <Top>0.555in</Top>
+          <Left>4.18in</Left>
+          <Height>0.25in</Height>
+          <Width>1in</Width>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+      </ReportItems>
+      <Style>
+        <Border>
+          <Style>None</Style>
+        </Border>
+      </Style>
+    </PageFooter>
+    <LeftMargin>1in</LeftMargin>
+    <RightMargin>1in</RightMargin>
+    <TopMargin>1in</TopMargin>
+    <BottomMargin>1in</BottomMargin>
+    <Style />
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="TimeTableAppDataSet23">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>aa07db9b-cb45-416f-be53-e2d36215cecf</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet1">
+      <Query>
+        <DataSourceName>TimeTableAppDataSet23</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SerialNumber">
+          <DataField>SerialNumber</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Time">
+          <DataField>Time</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PrayerTime">
+          <DataField>PrayerTime</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="TimeToGoForPrayer">
+          <DataField>TimeToGoForPrayer</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="NameOfThePrayer">
+          <DataField>NameOfThePrayer</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="NameOfTheDay">
+          <DataField>NameOfTheDay</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="NameOfTheMonth">
+          <DataField>NameOfTheMonth</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Notes">
+          <DataField>Notes</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>TimeTableAppDataSet23</rd:DataSetName>
+        <rd:SchemaPath>D:\umer son of muzammil\My App\TimeTable\All Time Table App Folder\TimeTable\TimeTable\TimeTableAppDataSet23.xsd</rd:SchemaPath>
+        <rd:TableName>tblPrayer</rd:TableName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+        <rd:TableAdapterName>tblPrayerTableAdapter</rd:TableAdapterName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <EmbeddedImages>
+    <EmbeddedImage Name="masjid">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>f06d6636-ea86-4b65-a2d6-49cd8b2c792d</rd:ReportID>
+</Report>

@@ -24,7 +24,6 @@ export default function PrayPage() {
       backLabel="Main Page"
     >
       <TableEditor<PrayRow>
-        storageKey="pray"
         itemName="Prayer"
         fields={fields}
         rows={table.rows}

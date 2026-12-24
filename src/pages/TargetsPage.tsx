@@ -22,7 +22,6 @@ export default function TargetsPage() {
       backLabel="Main Page"
     >
       <TableEditor<MyTargetRow>
-        storageKey="myTargets"
         itemName="Targets"
         fields={fields}
         rows={table.rows}

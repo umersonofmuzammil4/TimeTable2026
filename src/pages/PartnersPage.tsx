@@ -40,7 +40,6 @@ export default function PartnersPage() {
       }
     >
       <TableEditor<PartnerRow>
-        storageKey="partners"
         itemName="Partners"
         fields={fields}
         rows={table.rows}

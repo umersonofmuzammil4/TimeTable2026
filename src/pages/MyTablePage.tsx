@@ -29,7 +29,6 @@ export default function MyTablePage() {
       backLabel="Main Page"
     >
       <TableEditor<MyTableRow>
-        storageKey="myTable"
         itemName="My Table"
         fields={fields}
         rows={table.rows}

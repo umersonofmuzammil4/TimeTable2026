@@ -33,7 +33,6 @@ export default function TravelPage() {
       }
     >
       <TableEditor<TravelRow>
-        storageKey="travel"
         itemName="Travel"
         fields={fields}
         rows={table.rows}

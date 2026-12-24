@@ -29,7 +29,6 @@ export default function TravelNotesPage() {
       }
     >
       <TableEditor<TravelNoteRow>
-        storageKey="travelNotes"
         itemName="Travel Notes"
         fields={fields}
         rows={table.rows}

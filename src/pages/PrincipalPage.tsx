@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { useLocalTable } from '../storage'
-import type { ClassRow, ClassDnBRow, PrincipleRow, PrincipleBIRow, TeacherRow } from '../types'
 import { TableEditor, type FieldDef } from '../components/TableEditor'
 import { ScreenShell } from '../components/ScreenShell'
 import { Link } from 'react-router-dom'
+import type { PrincipleRow, PrincipleBIRow, TeacherRow, ClassDnBRow } from '../types'
 
 const scheduleFields: FieldDef<PrincipleRow>[] = [
   { key: 'date', label: 'Date', type: 'date' },
@@ -21,6 +21,14 @@ const teacherFields: FieldDef<TeacherRow>[] = [
   { key: 'teacherName', label: 'Teacher Name' },
   { key: 'availableTimesAndDays', label: 'Available Times And Days', type: 'textarea' },
   { key: 'notes', label: 'Notes', type: 'textarea' },
+]
+
+const dnbFields: FieldDef<ClassDnBRow>[] = [
+  { key: 'departmentName', label: 'Department / Institution Name', span: true },
+  { key: 'educationSystem', label: 'Education System (i.e. Primary, Secondary, etc.)' },
+  { key: 'programOrCourse', label: 'Program / Course Name' },
+  { key: 'semesterOrTerm', label: 'Semester / Term' },
+  { key: 'availableTimesAndDays', label: 'Available Times & Days', type: 'textarea' },
 ]
 
 const biFields: FieldDef<PrincipleBIRow>[] = [
@@ -42,7 +50,7 @@ function Section({ heading, children }: { heading: string; children: ReactNode }
 }
 
 export default function PrincipalPage() {
-  const schedule = useLocalTable<string, ClassRow>('principalSchedule', [])
+  const schedule = useLocalTable<string, PrincipleRow>('principalSchedule', [])
   const dnB = useLocalTable<string, ClassDnBRow>('classDnB', [])
   const teachers = useLocalTable<string, TeacherRow>('teachers', [])
   const info = useLocalTable<string, PrincipleBIRow>('principleInfo', [])
@@ -78,8 +86,7 @@ export default function PrincipalPage() {
     >
       <div className="space-y-10">
         <Section heading="1. Class Schedule">
-          <TableEditor
-            storageKey="principalSchedule"
+          <TableEditor<PrincipleRow>
             itemName="Schedule"
             fields={scheduleFields}
             rows={schedule.rows}
@@ -93,8 +100,7 @@ export default function PrincipalPage() {
         </Section>
 
         <Section heading="2. Teacher Availability">
-          <TableEditor
-            storageKey="teachers"
+          <TableEditor<TeacherRow>
             itemName="Teacher Availability"
             fields={teacherFields}
             rows={teachers.rows}
@@ -108,8 +114,7 @@ export default function PrincipalPage() {
         </Section>
 
         <Section heading="3. Course Details">
-          <TableEditor
-            storageKey="classDnB"
+          <TableEditor<ClassDnBRow>
             itemName="Course Details"
             fields={dnbFields}
             rows={dnB.rows}
@@ -123,8 +128,7 @@ export default function PrincipalPage() {
         </Section>
 
         <Section heading="4. Department Overview && Notices">
-          <TableEditor
-            storageKey="principleInfo"
+          <TableEditor<PrincipleBIRow>
             itemName="Department Information"
             fields={biFields}
             rows={info.rows}

@@ -29,7 +29,6 @@ export default function RelativesPage() {
       backLabel="Main Page"
     >
       <TableEditor<RelativeRow>
-        storageKey="relatives"
         itemName="Relatives"
         fields={fields}
         rows={table.rows}

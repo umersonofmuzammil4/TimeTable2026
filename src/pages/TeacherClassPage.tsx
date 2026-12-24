@@ -31,7 +31,6 @@ function CourseDetailsEditor() {
 
   return (
     <TableEditor<ClassDnBRow>
-      storageKey="classDnB"
       itemName="Course Details"
       fields={dnbFields}
       rows={table.rows}
@@ -79,7 +78,6 @@ export default function TeacherClassPage() {
     >
       <div className="space-y-10">
         <TableEditor<ClassRow>
-          storageKey="teacherClass"
           itemName="Class"
           fields={classFields}
           rows={classTable.rows}

@@ -26,7 +26,6 @@ export default function BusinessPage() {
       backLabel="Main Page"
     >
       <TableEditor<BusinessRow>
-        storageKey="business"
         itemName="Business"
         fields={fields}
         rows={table.rows}

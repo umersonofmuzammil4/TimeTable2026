@@ -4,8 +4,6 @@ import {
   Baby,
   Briefcase,
   CalendarClock,
-  HandCoins,
-  Heart,
   Plane,
   Plus,
   School,

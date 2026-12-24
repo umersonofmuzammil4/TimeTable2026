@@ -23,8 +23,6 @@ function toColumns<T extends BaseRow>(fields: FieldDef<T>[], withSerial: boolean
 }
 
 interface TableEditorProps<T extends BaseRow> {
-  storageKey: string
-  title: string
   fields: FieldDef<T>[]
   rows: T[]
   add: (row: T) => void

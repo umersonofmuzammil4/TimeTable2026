@@ -27,7 +27,6 @@ export default function ChildrenPage() {
       backLabel="Main Page"
     >
       <TableEditor<ChildrenRow>
-        storageKey="childrens"
         itemName="Children"
         fields={fields}
         rows={table.rows}

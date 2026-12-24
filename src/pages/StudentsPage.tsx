@@ -36,7 +36,6 @@ export default function StudentsPage() {
       }
     >
       <TableEditor<StudentRow>
-        storageKey="students"
         itemName="Students"
         fields={fields}
         rows={table.rows}

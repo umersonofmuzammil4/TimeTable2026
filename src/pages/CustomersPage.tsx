@@ -38,7 +38,6 @@ export default function CustomersPage() {
       }
     >
       <TableEditor<CustomerRow>
-        storageKey="customers"
         itemName="Customers"
         fields={fields}
         rows={table.rows}

@@ -45,7 +45,6 @@ export default function ShopPage() {
       }
     >
       <TableEditor<ShopRow>
-        storageKey="shop"
         itemName="Shop"
         fields={fields}
         rows={table.rows}

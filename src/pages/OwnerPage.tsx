@@ -65,7 +65,6 @@ export default function OwnerPage() {
         <section className="space-y-4">
           <h2 className="text-base font-bold text-slate-900">1. Institution Summary</h2>
           <TableEditor<OwnerBIRow>
-            storageKey="ownerBI"
             itemName="Institution Summary"
             fields={biFields}
             rows={bi.rows}
@@ -81,7 +80,6 @@ export default function OwnerPage() {
         <section className="space-y-4">
           <h2 className="text-base font-bold text-slate-900">2. Notices && Upcoming Events</h2>
           <TableEditor<OwnerUCRow>
-            storageKey="ownerEvents"
             itemName="Events"
             fields={eventsFields}
             rows={events.rows}
@@ -97,7 +95,6 @@ export default function OwnerPage() {
         <section className="space-y-4">
           <h2 className="text-base font-bold text-slate-900">3. Institution People && Notes</h2>
           <TableEditor<OwnerDRow>
-            storageKey="ownerPeople"
             itemName="People Record"
             fields={peopleFields}
             rows={people.rows}
